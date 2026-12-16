@@ -6,11 +6,13 @@ namespace AmazonNeptune.Models;
 
 public record ActionDeleteDbClusterEndpointRequest
 {
+    [JsonInclude]
     [JsonPropertyName("Action")]
-    public string Action { get; } = "DeleteDBClusterEndpoint";
+    public string Action { get; private init; } = "DeleteDBClusterEndpoint";
 
+    [JsonInclude]
     [JsonPropertyName("Version")]
-    public string Version { get; } = "2014-10-31";
+    public string Version { get; private init; } = "2014-10-31";
 
     /// <summary>
     /// The identifier associated with the custom endpoint. This parameter is stored as a lowercase string.

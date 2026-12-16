@@ -8,11 +8,13 @@ namespace AmazonNeptune.Models;
 
 public record ActionModifyDbSubnetGroupRequest
 {
+    [JsonInclude]
     [JsonPropertyName("Action")]
-    public string Action { get; } = "ModifyDBSubnetGroup";
+    public string Action { get; private init; } = "ModifyDBSubnetGroup";
 
+    [JsonInclude]
     [JsonPropertyName("Version")]
-    public string Version { get; } = "2014-10-31";
+    public string Version { get; private init; } = "2014-10-31";
 
     /// <summary>
     /// The name for the DB subnet group. This value is stored as a lowercase string. You can't modify the default subnet group. Constraints: Must match the name of an existing DBSubnetGroup. Must not be default. Example: mySubnetgroup

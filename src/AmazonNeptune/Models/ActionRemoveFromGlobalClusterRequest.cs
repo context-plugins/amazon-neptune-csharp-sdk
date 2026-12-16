@@ -6,11 +6,13 @@ namespace AmazonNeptune.Models;
 
 public record ActionRemoveFromGlobalClusterRequest
 {
+    [JsonInclude]
     [JsonPropertyName("Action")]
-    public string Action { get; } = "RemoveFromGlobalCluster";
+    public string Action { get; private init; } = "RemoveFromGlobalCluster";
 
+    [JsonInclude]
     [JsonPropertyName("Version")]
-    public string Version { get; } = "2014-10-31";
+    public string Version { get; private init; } = "2014-10-31";
 
     /// <summary>
     /// The identifier of the Neptune global database from which to detach the specified Neptune DB cluster.

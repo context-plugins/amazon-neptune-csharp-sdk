@@ -14,6 +14,7 @@ Accessor: `client.OpenCypher` · Source: `src/AmazonNeptune/Api/OpenCypher.cs` �
   - required: `QueryId`
 - **Query params (wire ← C#)**: `silent` ← `Silent`
 - **Returns**: `CancelOpenCypherQueryOutput`
+- **Result**: `Task<ApiResult<CancelOpenCypherQueryOutput, CancelOpenCypherQueryError>> CancelOpenCypherQueryAsResult(CancelOpenCypherQueryRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CancelOpenCypherQueryError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetClientTimeoutException([NotNullWhen(true)] out ClientTimeoutException? value)` [408] · `TryGetTooManyRequestsException([NotNullWhen(true)] out TooManyRequestsException? value)` [429] · `TryGetConcurrentModificationException([NotNullWhen(true)] out ConcurrentModificationException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -33,6 +34,7 @@ Accessor: `client.OpenCypher` · Source: `src/AmazonNeptune/Api/OpenCypher.cs` �
 - **Auth**: `options.Sigv4`
 - **Signature**: `ExecuteOpenCypherExplainQuery(ExecuteOpenCypherExplainQueryRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `ExecuteOpenCypherExplainQueryOutput`
+- **Result**: `Task<ApiResult<ExecuteOpenCypherExplainQueryOutput, ExecuteOpenCypherExplainQueryError>> ExecuteOpenCypherExplainQueryAsResult(ExecuteOpenCypherExplainQueryRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ExecuteOpenCypherExplainQueryError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetClientTimeoutException([NotNullWhen(true)] out ClientTimeoutException? value)` [408] · `TryGetTooManyRequestsException([NotNullWhen(true)] out TooManyRequestsException? value)` [429] · `TryGetCancelledByMaintenanceException([NotNullWhen(true)] out CancelledByMaintenanceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -53,6 +55,7 @@ Accessor: `client.OpenCypher` · Source: `src/AmazonNeptune/Api/OpenCypher.cs` �
 - **Auth**: `options.Sigv4`
 - **Signature**: `ExecuteOpenCypherQuery(ExecuteOpenCypherQueryRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `ExecuteOpenCypherQueryOutput`
+- **Result**: `Task<ApiResult<ExecuteOpenCypherQueryOutput, ExecuteOpenCypherQueryError>> ExecuteOpenCypherQueryAsResult(ExecuteOpenCypherQueryRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ExecuteOpenCypherQueryError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetClientTimeoutException([NotNullWhen(true)] out ClientTimeoutException? value)` [408] · `TryGetTooManyRequestsException([NotNullWhen(true)] out TooManyRequestsException? value)` [429] · `TryGetCancelledByMaintenanceException([NotNullWhen(true)] out CancelledByMaintenanceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -74,6 +77,7 @@ Accessor: `client.OpenCypher` · Source: `src/AmazonNeptune/Api/OpenCypher.cs` �
 - **Signature**: `GetOpenCypherQueryStatus(GetOpenCypherQueryStatusRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `QueryId`
 - **Returns**: `GetOpenCypherQueryStatusOutput`
+- **Result**: `Task<ApiResult<GetOpenCypherQueryStatusOutput, GetOpenCypherQueryStatusError>> GetOpenCypherQueryStatusAsResult(GetOpenCypherQueryStatusRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetOpenCypherQueryStatusError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetNeptuneDbAccessDeniedException([NotNullWhen(true)] out NeptuneDbAccessDeniedException? value)` [403] · `TryGetClientTimeoutException([NotNullWhen(true)] out ClientTimeoutException? value)` [408] · `TryGetTooManyRequestsException([NotNullWhen(true)] out TooManyRequestsException? value)` [429] · `TryGetConcurrentModificationException([NotNullWhen(true)] out ConcurrentModificationException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -95,6 +99,7 @@ Accessor: `client.OpenCypher` · Source: `src/AmazonNeptune/Api/OpenCypher.cs` �
 - **Signature**: `ListOpenCypherQueries(ListOpenCypherQueriesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `includeWaiting` ← `IncludeWaiting`
 - **Returns**: `ListOpenCypherQueriesOutput`
+- **Result**: `Task<ApiResult<ListOpenCypherQueriesOutput, ListOpenCypherQueriesError>> ListOpenCypherQueriesAsResult(ListOpenCypherQueriesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListOpenCypherQueriesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetNeptuneDbAccessDeniedException([NotNullWhen(true)] out NeptuneDbAccessDeniedException? value)` [403] · `TryGetClientTimeoutException([NotNullWhen(true)] out ClientTimeoutException? value)` [408] · `TryGetTooManyRequestsException([NotNullWhen(true)] out TooManyRequestsException? value)` [429] · `TryGetConcurrentModificationException([NotNullWhen(true)] out ConcurrentModificationException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

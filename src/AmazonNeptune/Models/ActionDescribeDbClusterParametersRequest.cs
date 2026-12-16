@@ -8,11 +8,13 @@ namespace AmazonNeptune.Models;
 
 public record ActionDescribeDbClusterParametersRequest
 {
+    [JsonInclude]
     [JsonPropertyName("Action")]
-    public string Action { get; } = "DescribeDBClusterParameters";
+    public string Action { get; private init; } = "DescribeDBClusterParameters";
 
+    [JsonInclude]
     [JsonPropertyName("Version")]
-    public string Version { get; } = "2014-10-31";
+    public string Version { get; private init; } = "2014-10-31";
 
     /// <summary>
     /// The name of a specific DB cluster parameter group to return parameter details for. Constraints: If supplied, must match the name of an existing DBClusterParameterGroup.

@@ -8,11 +8,13 @@ namespace AmazonNeptune.Models;
 
 public record ActionModifyDbClusterEndpointRequest
 {
+    [JsonInclude]
     [JsonPropertyName("Action")]
-    public string Action { get; } = "ModifyDBClusterEndpoint";
+    public string Action { get; private init; } = "ModifyDBClusterEndpoint";
 
+    [JsonInclude]
     [JsonPropertyName("Version")]
-    public string Version { get; } = "2014-10-31";
+    public string Version { get; private init; } = "2014-10-31";
 
     /// <summary>
     /// The identifier of the endpoint to modify. This parameter is stored as a lowercase string.

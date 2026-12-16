@@ -13,6 +13,7 @@ Accessor: `client.Storage` · Source: `src/AmazonNeptune/Api/Storage.cs` · 4 op
 - **Signature**: `GetIndexRebuildStatus(GetIndexRebuildStatusRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `RebuildId`
 - **Returns**: `GetIndexRebuildStatusOutput`
+- **Result**: `Task<ApiResult<GetIndexRebuildStatusOutput, GetIndexRebuildStatusError>> GetIndexRebuildStatusAsResult(GetIndexRebuildStatusRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetIndexRebuildStatusError>` — **Case A (typed)**
 - **Error accessors**: `TryGetConstraintViolationException([NotNullWhen(true)] out ConstraintViolationException? value)` [400] · `TryGetNeptuneDbAccessDeniedException([NotNullWhen(true)] out NeptuneDbAccessDeniedException? value)` [403] · `TryGetMethodNotAllowedException([NotNullWhen(true)] out MethodNotAllowedException? value)` [405] · `TryGetClientTimeoutException([NotNullWhen(true)] out ClientTimeoutException? value)` [408] · `TryGetTooManyRequestsException([NotNullWhen(true)] out TooManyRequestsException? value)` [429] · `TryGetInternalFailureException([NotNullWhen(true)] out InternalFailureException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -34,6 +35,7 @@ Accessor: `client.Storage` · Source: `src/AmazonNeptune/Api/Storage.cs` · 4 op
 - **Auth**: `options.Sigv4`
 - **Signature**: `GetStorageInfo(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `GetStorageOutput`
+- **Result**: `Task<ApiResult<GetStorageOutput, GetStorageInfoError>> GetStorageInfoAsResult(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetStorageInfoError>` — **Case A (typed)**
 - **Error accessors**: `TryGetConstraintViolationException([NotNullWhen(true)] out ConstraintViolationException? value)` [400] · `TryGetNeptuneDbAccessDeniedException([NotNullWhen(true)] out NeptuneDbAccessDeniedException? value)` [403] · `TryGetMethodNotAllowedException([NotNullWhen(true)] out MethodNotAllowedException? value)` [405] · `TryGetClientTimeoutException([NotNullWhen(true)] out ClientTimeoutException? value)` [408] · `TryGetTooManyRequestsException([NotNullWhen(true)] out TooManyRequestsException? value)` [429] · `TryGetInternalFailureException([NotNullWhen(true)] out InternalFailureException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -54,6 +56,7 @@ Accessor: `client.Storage` · Source: `src/AmazonNeptune/Api/Storage.cs` · 4 op
 - **Auth**: `options.Sigv4`
 - **Signature**: `ListIndexRebuilds(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `ListIndexRebuildsOutput`
+- **Result**: `Task<ApiResult<ListIndexRebuildsOutput, ListIndexRebuildsError>> ListIndexRebuildsAsResult(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListIndexRebuildsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetConstraintViolationException([NotNullWhen(true)] out ConstraintViolationException? value)` [400] · `TryGetNeptuneDbAccessDeniedException([NotNullWhen(true)] out NeptuneDbAccessDeniedException? value)` [403] · `TryGetMethodNotAllowedException([NotNullWhen(true)] out MethodNotAllowedException? value)` [405] · `TryGetClientTimeoutException([NotNullWhen(true)] out ClientTimeoutException? value)` [408] · `TryGetTooManyRequestsException([NotNullWhen(true)] out TooManyRequestsException? value)` [429] · `TryGetInternalFailureException([NotNullWhen(true)] out InternalFailureException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -75,6 +78,7 @@ Accessor: `client.Storage` · Source: `src/AmazonNeptune/Api/Storage.cs` · 4 op
 - **Signature**: `StartIndexRebuild(StartIndexRebuildRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `scope` ← `Scope`, `concurrency` ← `Concurrency`, `writeBufferSize` ← `WriteBufferSize`
 - **Returns**: `StartIndexRebuildOutput`
+- **Result**: `Task<ApiResult<StartIndexRebuildOutput, StartIndexRebuildError>> StartIndexRebuildAsResult(StartIndexRebuildRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<StartIndexRebuildError>` — **Case A (typed)**
 - **Error accessors**: `TryGetConstraintViolationException([NotNullWhen(true)] out ConstraintViolationException? value)` [400] · `TryGetNeptuneDbAccessDeniedException([NotNullWhen(true)] out NeptuneDbAccessDeniedException? value)` [403] · `TryGetNeptuneDbResourceNotFoundException([NotNullWhen(true)] out NeptuneDbResourceNotFoundException? value)` [404] · `TryGetMethodNotAllowedException([NotNullWhen(true)] out MethodNotAllowedException? value)` [405] · `TryGetClientTimeoutException([NotNullWhen(true)] out ClientTimeoutException? value)` [408] · `TryGetTooManyRequestsException([NotNullWhen(true)] out TooManyRequestsException? value)` [429] · `TryGetConcurrentModificationException([NotNullWhen(true)] out ConcurrentModificationException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

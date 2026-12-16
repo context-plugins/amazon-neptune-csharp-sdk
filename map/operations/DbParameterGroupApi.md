@@ -12,6 +12,7 @@ Accessor: `client.DbParameterGroupApi` · Source: `src/AmazonNeptune/Api/DbParam
 - **Signature**: `CreateDbParameterGroup(CreateDbParameterGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, CreateDbParameterGroupError>> CreateDbParameterGroupAsResult(CreateDbParameterGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateDbParameterGroupError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -27,6 +28,7 @@ Accessor: `client.DbParameterGroupApi` · Source: `src/AmazonNeptune/Api/DbParam
 - **Signature**: `DeleteDbParameterGroup(DeleteDbParameterGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, DeleteDbParameterGroupError>> DeleteDbParameterGroupAsResult(DeleteDbParameterGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteDbParameterGroupError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 404] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -42,6 +44,7 @@ Accessor: `client.DbParameterGroupApi` · Source: `src/AmazonNeptune/Api/DbParam
 - **Signature**: `DescribeDbParameterGroups(DescribeDbParameterGroupsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, DescribeDbParameterGroupsError>> DescribeDbParameterGroupsAsResult(DescribeDbParameterGroupsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DescribeDbParameterGroupsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [404] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -57,6 +60,7 @@ Accessor: `client.DbParameterGroupApi` · Source: `src/AmazonNeptune/Api/DbParam
 - **Signature**: `ModifyDbParameterGroup(ModifyDbParameterGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, ModifyDbParameterGroupError>> ModifyDbParameterGroupAsResult(ModifyDbParameterGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ModifyDbParameterGroupError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 404] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -72,6 +76,7 @@ Accessor: `client.DbParameterGroupApi` · Source: `src/AmazonNeptune/Api/DbParam
 - **Signature**: `ResetDbParameterGroup(ResetDbParameterGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, ResetDbParameterGroupError>> ResetDbParameterGroupAsResult(ResetDbParameterGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ResetDbParameterGroupError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 404] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

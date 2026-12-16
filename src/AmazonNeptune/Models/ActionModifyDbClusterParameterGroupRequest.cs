@@ -8,11 +8,13 @@ namespace AmazonNeptune.Models;
 
 public record ActionModifyDbClusterParameterGroupRequest
 {
+    [JsonInclude]
     [JsonPropertyName("Action")]
-    public string Action { get; } = "ModifyDBClusterParameterGroup";
+    public string Action { get; private init; } = "ModifyDBClusterParameterGroup";
 
+    [JsonInclude]
     [JsonPropertyName("Version")]
-    public string Version { get; } = "2014-10-31";
+    public string Version { get; private init; } = "2014-10-31";
 
     /// <summary>
     /// The name of the DB cluster parameter group to modify.

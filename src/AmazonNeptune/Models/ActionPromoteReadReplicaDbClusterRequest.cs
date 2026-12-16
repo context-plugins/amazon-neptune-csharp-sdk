@@ -6,11 +6,13 @@ namespace AmazonNeptune.Models;
 
 public record ActionPromoteReadReplicaDbClusterRequest
 {
+    [JsonInclude]
     [JsonPropertyName("Action")]
-    public string Action { get; } = "PromoteReadReplicaDBCluster";
+    public string Action { get; private init; } = "PromoteReadReplicaDBCluster";
 
+    [JsonInclude]
     [JsonPropertyName("Version")]
-    public string Version { get; } = "2014-10-31";
+    public string Version { get; private init; } = "2014-10-31";
 
     /// <summary>
     /// Not supported.

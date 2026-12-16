@@ -8,11 +8,13 @@ namespace AmazonNeptune.Models;
 
 public record ActionCopyDbClusterParameterGroupRequest
 {
+    [JsonInclude]
     [JsonPropertyName("Action")]
-    public string Action { get; } = "CopyDBClusterParameterGroup";
+    public string Action { get; private init; } = "CopyDBClusterParameterGroup";
 
+    [JsonInclude]
     [JsonPropertyName("Version")]
-    public string Version { get; } = "2014-10-31";
+    public string Version { get; private init; } = "2014-10-31";
 
     /// <summary>
     /// The identifier or Amazon Resource Name (ARN) for the source DB cluster parameter group. For information about creating an ARN, see Constructing an Amazon Resource Name (ARN). Constraints: Must specify a valid DB cluster parameter group. Must specify a valid DB cluster parameter group identifier, for example my-db-cluster-param-group, or a valid ARN. The source DB cluster parameter group must be in the same Amazon Region as the copy. Neptune does not support cross-Region copying of parameter groups.

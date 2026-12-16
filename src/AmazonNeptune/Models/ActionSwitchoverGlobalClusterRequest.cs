@@ -6,11 +6,13 @@ namespace AmazonNeptune.Models;
 
 public record ActionSwitchoverGlobalClusterRequest
 {
+    [JsonInclude]
     [JsonPropertyName("Action")]
-    public string Action { get; } = "SwitchoverGlobalCluster";
+    public string Action { get; private init; } = "SwitchoverGlobalCluster";
 
+    [JsonInclude]
     [JsonPropertyName("Version")]
-    public string Version { get; } = "2014-10-31";
+    public string Version { get; private init; } = "2014-10-31";
 
     /// <summary>
     /// The identifier of the global database cluster to switch over. This parameter isn't case-sensitive. Constraints: Must match the identifier of an existing global database cluster.

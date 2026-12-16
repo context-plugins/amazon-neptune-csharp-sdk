@@ -8,11 +8,13 @@ namespace AmazonNeptune.Models;
 
 public record ActionCreateEventSubscriptionRequest
 {
+    [JsonInclude]
     [JsonPropertyName("Action")]
-    public string Action { get; } = "CreateEventSubscription";
+    public string Action { get; private init; } = "CreateEventSubscription";
 
+    [JsonInclude]
     [JsonPropertyName("Version")]
-    public string Version { get; } = "2014-10-31";
+    public string Version { get; private init; } = "2014-10-31";
 
     /// <summary>
     /// The name of the subscription. Constraints: The name must be less than 255 characters.

@@ -8,11 +8,13 @@ namespace AmazonNeptune.Models;
 
 public record ActionDescribeEngineDefaultParametersRequest
 {
+    [JsonInclude]
     [JsonPropertyName("Action")]
-    public string Action { get; } = "DescribeEngineDefaultParameters";
+    public string Action { get; private init; } = "DescribeEngineDefaultParameters";
 
+    [JsonInclude]
     [JsonPropertyName("Version")]
-    public string Version { get; } = "2014-10-31";
+    public string Version { get; private init; } = "2014-10-31";
 
     /// <summary>
     /// The name of the DB parameter group family.

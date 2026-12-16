@@ -1,6 +1,6 @@
 # Reference
 
-Every operation below is shown in its throwing form. On an error status it throws `ApiException<TError>` — the status code, headers, content type and the operation's error type, `RawError` (the raw body) when the spec declares none — and where an operation offers an `…AsResult` sibling, that sibling returns `ApiResult<TResponse, TError>` instead. A request that produces no usable response surfaces as `SdkConnectionException` or `SdkTimeoutException`, a body that does not match the documented response type as `ResponseDeserializationException`, and a required credential that is not configured, or one that cannot be applied, as `AuthSchemeException`; all of them derive from `SdkException` and name the failed call. See [README → Error Handling](README.md#error-handling).
+Every operation below is shown in its throwing form. On an error status it throws `ApiException<TError>` — the status code, headers, content type and the operation's error type, `RawError` (the raw body) when the spec declares none — and every operation's `…AsResult` sibling returns `ApiResult<TResponse, TError>` instead. A request that produces no usable response surfaces as `SdkConnectionException` or `SdkTimeoutException`, a body that does not match the documented response type as `ResponseDeserializationException`, and a required credential that is not configured, or one that cannot be applied, as `AuthSchemeException`; all of them derive from `SdkException` and name the failed call. See [README → Error Handling](README.md#error-handling).
 
 Every operation also takes an optional `RequestOptions`, after its request record when it has one. It changes the timeout, the number of retries, the headers, the log level or the hooks for that one call. See [README → Per-request options](README.md#per-request-options).
 
@@ -51,6 +51,29 @@ catch (ApiException<AddTagsToResourceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AmazonNeptuneManagementApi.AddTagsToResourceAsResult(new AddTagsToResourceRequest
+{
+    Body = new ActionAddTagsToResourceRequest { ResourceName = "some example string", Tags = [new Tag()] },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -69,6 +92,8 @@ catch (ApiException<AddTagsToResourceError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonNeptune/Core/Exceptions/ApiException.cs)&lt;[AddTagsToResourceError](src/AmazonNeptune/Errors/AddTagsToResourceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, AddTagsToResourceError&gt;&gt; AddTagsToResourceAsResult(AddTagsToResourceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -119,6 +144,29 @@ catch (ApiException<ListTagsForResourceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AmazonNeptuneManagementApi.ListTagsForResourceAsResult(new ListTagsForResourceRequest
+{
+    Body = new ActionListTagsForResourceRequest { ResourceName = "some example string" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -137,6 +185,8 @@ catch (ApiException<ListTagsForResourceError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonNeptune/Core/Exceptions/ApiException.cs)&lt;[ListTagsForResourceError](src/AmazonNeptune/Errors/ListTagsForResourceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ListTagsForResourceError&gt;&gt; ListTagsForResourceAsResult(ListTagsForResourceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -188,6 +238,33 @@ catch (ApiException<ListTagsForResource2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AmazonNeptuneManagementApi.ListTagsForResource2AsResult(new ListTagsForResource2Request
+{
+    ResourceArn = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListTagsForResourceOutput
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -206,6 +283,8 @@ catch (ApiException<ListTagsForResource2Error> ex)
 **OnSuccess**: <code>[ListTagsForResourceOutput](src/AmazonNeptune/Models/ListTagsForResourceOutput.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonNeptune/Core/Exceptions/ApiException.cs)&lt;[ListTagsForResource2Error](src/AmazonNeptune/Errors/ListTagsForResource2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListTagsForResourceOutput, ListTagsForResource2Error&gt;&gt; ListTagsForResource2AsResult(ListTagsForResource2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -265,6 +344,34 @@ catch (ApiException<CreateDbClusterEndpointError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.DbClusterEndpointApi.CreateDbClusterEndpointAsResult(new CreateDbClusterEndpointRequest
+{
+    Body = new ActionCreateDbClusterEndpointRequest
+    {
+        DbClusterIdentifier = "some example string",
+        DbClusterEndpointIdentifier = "some example string",
+        EndpointType = "some example string",
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -283,6 +390,8 @@ catch (ApiException<CreateDbClusterEndpointError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonNeptune/Core/Exceptions/ApiException.cs)&lt;[CreateDbClusterEndpointError](src/AmazonNeptune/Errors/CreateDbClusterEndpointError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, CreateDbClusterEndpointError&gt;&gt; CreateDbClusterEndpointAsResult(CreateDbClusterEndpointRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -333,6 +442,29 @@ catch (ApiException<DeleteDbClusterEndpointError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.DbClusterEndpointApi.DeleteDbClusterEndpointAsResult(new DeleteDbClusterEndpointRequest
+{
+    Body = new ActionDeleteDbClusterEndpointRequest { DbClusterEndpointIdentifier = "some example string" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -351,6 +483,8 @@ catch (ApiException<DeleteDbClusterEndpointError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonNeptune/Core/Exceptions/ApiException.cs)&lt;[DeleteDbClusterEndpointError](src/AmazonNeptune/Errors/DeleteDbClusterEndpointError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DeleteDbClusterEndpointError&gt;&gt; DeleteDbClusterEndpointAsResult(DeleteDbClusterEndpointRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -401,6 +535,29 @@ catch (ApiException<DescribeDbClusterEndpointsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.DbClusterEndpointApi.DescribeDbClusterEndpointsAsResult(new DescribeDbClusterEndpointsRequest
+{
+    Body = new ActionDescribeDbClusterEndpointsRequest(),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -419,6 +576,8 @@ catch (ApiException<DescribeDbClusterEndpointsError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonNeptune/Core/Exceptions/ApiException.cs)&lt;[DescribeDbClusterEndpointsError](src/AmazonNeptune/Errors/DescribeDbClusterEndpointsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DescribeDbClusterEndpointsError&gt;&gt; DescribeDbClusterEndpointsAsResult(DescribeDbClusterEndpointsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -469,6 +628,29 @@ catch (ApiException<ModifyDbClusterEndpointError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.DbClusterEndpointApi.ModifyDbClusterEndpointAsResult(new ModifyDbClusterEndpointRequest
+{
+    Body = new ActionModifyDbClusterEndpointRequest { DbClusterEndpointIdentifier = "some example string" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -487,6 +669,8 @@ catch (ApiException<ModifyDbClusterEndpointError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonNeptune/Core/Exceptions/ApiException.cs)&lt;[ModifyDbClusterEndpointError](src/AmazonNeptune/Errors/ModifyDbClusterEndpointError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ModifyDbClusterEndpointError&gt;&gt; ModifyDbClusterEndpointAsResult(ModifyDbClusterEndpointRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -546,6 +730,35 @@ catch (ApiException<CreateDbClusterParameterGroupError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.DbClusterParameterGroupApi.CreateDbClusterParameterGroupAsResult(
+    new CreateDbClusterParameterGroupRequest
+    {
+        Body = new ActionCreateDbClusterParameterGroupRequest
+        {
+            DbClusterParameterGroupName = "some example string",
+            DbParameterGroupFamily = "some example string",
+            Description = "some example string",
+        },
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -564,6 +777,8 @@ catch (ApiException<CreateDbClusterParameterGroupError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonNeptune/Core/Exceptions/ApiException.cs)&lt;[CreateDbClusterParameterGroupError](src/AmazonNeptune/Errors/CreateDbClusterParameterGroupError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, CreateDbClusterParameterGroupError&gt;&gt; CreateDbClusterParameterGroupAsResult(CreateDbClusterParameterGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -614,6 +829,30 @@ catch (ApiException<DeleteDbClusterParameterGroupError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.DbClusterParameterGroupApi.DeleteDbClusterParameterGroupAsResult(
+    new DeleteDbClusterParameterGroupRequest
+    {
+        Body = new ActionDeleteDbClusterParameterGroupRequest { DbClusterParameterGroupName = "some example string" },
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -632,6 +871,8 @@ catch (ApiException<DeleteDbClusterParameterGroupError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonNeptune/Core/Exceptions/ApiException.cs)&lt;[DeleteDbClusterParameterGroupError](src/AmazonNeptune/Errors/DeleteDbClusterParameterGroupError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DeleteDbClusterParameterGroupError&gt;&gt; DeleteDbClusterParameterGroupAsResult(DeleteDbClusterParameterGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -682,6 +923,27 @@ catch (ApiException<DescribeDbClusterParameterGroupsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.DbClusterParameterGroupApi.DescribeDbClusterParameterGroupsAsResult(
+    new DescribeDbClusterParameterGroupsRequest { Body = new ActionDescribeDbClusterParameterGroupsRequest() });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -700,6 +962,8 @@ catch (ApiException<DescribeDbClusterParameterGroupsError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonNeptune/Core/Exceptions/ApiException.cs)&lt;[DescribeDbClusterParameterGroupsError](src/AmazonNeptune/Errors/DescribeDbClusterParameterGroupsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DescribeDbClusterParameterGroupsError&gt;&gt; DescribeDbClusterParameterGroupsAsResult(DescribeDbClusterParameterGroupsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -754,6 +1018,34 @@ catch (ApiException<ModifyDbClusterParameterGroupError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.DbClusterParameterGroupApi.ModifyDbClusterParameterGroupAsResult(
+    new ModifyDbClusterParameterGroupRequest
+    {
+        Body = new ActionModifyDbClusterParameterGroupRequest
+        {
+            DbClusterParameterGroupName = "some example string",
+            Parameters = [new Parameter()],
+        },
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -772,6 +1064,8 @@ catch (ApiException<ModifyDbClusterParameterGroupError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonNeptune/Core/Exceptions/ApiException.cs)&lt;[ModifyDbClusterParameterGroupError](src/AmazonNeptune/Errors/ModifyDbClusterParameterGroupError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ModifyDbClusterParameterGroupError&gt;&gt; ModifyDbClusterParameterGroupAsResult(ModifyDbClusterParameterGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -822,6 +1116,30 @@ catch (ApiException<ResetDbClusterParameterGroupError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.DbClusterParameterGroupApi.ResetDbClusterParameterGroupAsResult(
+    new ResetDbClusterParameterGroupRequest
+    {
+        Body = new ActionResetDbClusterParameterGroupRequest { DbClusterParameterGroupName = "some example string" },
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -840,6 +1158,8 @@ catch (ApiException<ResetDbClusterParameterGroupError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonNeptune/Core/Exceptions/ApiException.cs)&lt;[ResetDbClusterParameterGroupError](src/AmazonNeptune/Errors/ResetDbClusterParameterGroupError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ResetDbClusterParameterGroupError&gt;&gt; ResetDbClusterParameterGroupAsResult(ResetDbClusterParameterGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -899,6 +1219,34 @@ catch (ApiException<CreateDbParameterGroupError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.DbParameterGroupApi.CreateDbParameterGroupAsResult(new CreateDbParameterGroupRequest
+{
+    Body = new ActionCreateDbParameterGroupRequest
+    {
+        DbParameterGroupName = "some example string",
+        DbParameterGroupFamily = "some example string",
+        Description = "some example string",
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -917,6 +1265,8 @@ catch (ApiException<CreateDbParameterGroupError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonNeptune/Core/Exceptions/ApiException.cs)&lt;[CreateDbParameterGroupError](src/AmazonNeptune/Errors/CreateDbParameterGroupError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, CreateDbParameterGroupError&gt;&gt; CreateDbParameterGroupAsResult(CreateDbParameterGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -967,6 +1317,29 @@ catch (ApiException<DeleteDbParameterGroupError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.DbParameterGroupApi.DeleteDbParameterGroupAsResult(new DeleteDbParameterGroupRequest
+{
+    Body = new ActionDeleteDbParameterGroupRequest { DbParameterGroupName = "some example string" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -985,6 +1358,8 @@ catch (ApiException<DeleteDbParameterGroupError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonNeptune/Core/Exceptions/ApiException.cs)&lt;[DeleteDbParameterGroupError](src/AmazonNeptune/Errors/DeleteDbParameterGroupError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DeleteDbParameterGroupError&gt;&gt; DeleteDbParameterGroupAsResult(DeleteDbParameterGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1035,6 +1410,29 @@ catch (ApiException<DescribeDbParameterGroupsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.DbParameterGroupApi.DescribeDbParameterGroupsAsResult(new DescribeDbParameterGroupsRequest
+{
+    Body = new ActionDescribeDbParameterGroupsRequest(),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1053,6 +1451,8 @@ catch (ApiException<DescribeDbParameterGroupsError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonNeptune/Core/Exceptions/ApiException.cs)&lt;[DescribeDbParameterGroupsError](src/AmazonNeptune/Errors/DescribeDbParameterGroupsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DescribeDbParameterGroupsError&gt;&gt; DescribeDbParameterGroupsAsResult(DescribeDbParameterGroupsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1107,6 +1507,33 @@ catch (ApiException<ModifyDbParameterGroupError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.DbParameterGroupApi.ModifyDbParameterGroupAsResult(new ModifyDbParameterGroupRequest
+{
+    Body = new ActionModifyDbParameterGroupRequest
+    {
+        DbParameterGroupName = "some example string",
+        Parameters = [new Parameter()],
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1125,6 +1552,8 @@ catch (ApiException<ModifyDbParameterGroupError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonNeptune/Core/Exceptions/ApiException.cs)&lt;[ModifyDbParameterGroupError](src/AmazonNeptune/Errors/ModifyDbParameterGroupError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ModifyDbParameterGroupError&gt;&gt; ModifyDbParameterGroupAsResult(ModifyDbParameterGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1175,6 +1604,29 @@ catch (ApiException<ResetDbParameterGroupError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.DbParameterGroupApi.ResetDbParameterGroupAsResult(new ResetDbParameterGroupRequest
+{
+    Body = new ActionResetDbParameterGroupRequest { DbParameterGroupName = "some example string" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1193,6 +1645,8 @@ catch (ApiException<ResetDbParameterGroupError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonNeptune/Core/Exceptions/ApiException.cs)&lt;[ResetDbParameterGroupError](src/AmazonNeptune/Errors/ResetDbParameterGroupError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ResetDbParameterGroupError&gt;&gt; ResetDbParameterGroupAsResult(ResetDbParameterGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1251,6 +1705,33 @@ catch (ApiException<CreateEventSubscriptionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.EventSubscriptionApi.CreateEventSubscriptionAsResult(new CreateEventSubscriptionRequest
+{
+    Body = new ActionCreateEventSubscriptionRequest
+    {
+        SubscriptionName = "some example string",
+        SnsTopicArn = "some example string",
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1269,6 +1750,8 @@ catch (ApiException<CreateEventSubscriptionError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonNeptune/Core/Exceptions/ApiException.cs)&lt;[CreateEventSubscriptionError](src/AmazonNeptune/Errors/CreateEventSubscriptionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, CreateEventSubscriptionError&gt;&gt; CreateEventSubscriptionAsResult(CreateEventSubscriptionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1319,6 +1802,29 @@ catch (ApiException<DeleteEventSubscriptionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.EventSubscriptionApi.DeleteEventSubscriptionAsResult(new DeleteEventSubscriptionRequest
+{
+    Body = new ActionDeleteEventSubscriptionRequest { SubscriptionName = "some example string" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1337,6 +1843,8 @@ catch (ApiException<DeleteEventSubscriptionError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonNeptune/Core/Exceptions/ApiException.cs)&lt;[DeleteEventSubscriptionError](src/AmazonNeptune/Errors/DeleteEventSubscriptionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DeleteEventSubscriptionError&gt;&gt; DeleteEventSubscriptionAsResult(DeleteEventSubscriptionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1387,6 +1895,29 @@ catch (ApiException<DescribeEventSubscriptionsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.EventSubscriptionApi.DescribeEventSubscriptionsAsResult(new DescribeEventSubscriptionsRequest
+{
+    Body = new ActionDescribeEventSubscriptionsRequest(),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1405,6 +1936,8 @@ catch (ApiException<DescribeEventSubscriptionsError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonNeptune/Core/Exceptions/ApiException.cs)&lt;[DescribeEventSubscriptionsError](src/AmazonNeptune/Errors/DescribeEventSubscriptionsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DescribeEventSubscriptionsError&gt;&gt; DescribeEventSubscriptionsAsResult(DescribeEventSubscriptionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1455,6 +1988,29 @@ catch (ApiException<ModifyEventSubscriptionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.EventSubscriptionApi.ModifyEventSubscriptionAsResult(new ModifyEventSubscriptionRequest
+{
+    Body = new ActionModifyEventSubscriptionRequest { SubscriptionName = "some example string" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1473,6 +2029,8 @@ catch (ApiException<ModifyEventSubscriptionError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonNeptune/Core/Exceptions/ApiException.cs)&lt;[ModifyEventSubscriptionError](src/AmazonNeptune/Errors/ModifyEventSubscriptionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ModifyEventSubscriptionError&gt;&gt; ModifyEventSubscriptionAsResult(ModifyEventSubscriptionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1528,6 +2086,33 @@ catch (ApiException<CancelExportTaskError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Exporttasks.CancelExportTaskAsResult(new CancelExportTaskRequest
+{
+    TaskIdentifier = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CancelExportTaskOutput
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionAmazonNeptuneExporttasksApi(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionAmazonNeptuneExporttasksApi
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1546,6 +2131,8 @@ catch (ApiException<CancelExportTaskError> ex)
 **OnSuccess**: <code>[CancelExportTaskOutput](src/AmazonNeptune/Models/CancelExportTaskOutput.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonNeptune/Core/Exceptions/ApiException.cs)&lt;[CancelExportTaskError](src/AmazonNeptune/Errors/CancelExportTaskError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CancelExportTaskOutput, CancelExportTaskError&gt;&gt; CancelExportTaskAsResult(CancelExportTaskRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1597,6 +2184,33 @@ catch (ApiException<GetExportTaskError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Exporttasks.GetExportTaskAsResult(new GetExportTaskRequest
+{
+    TaskIdentifier = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetExportTaskOutput
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionAmazonNeptuneExporttasksApi(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionAmazonNeptuneExporttasksApi
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1615,6 +2229,8 @@ catch (ApiException<GetExportTaskError> ex)
 **OnSuccess**: <code>[GetExportTaskOutput](src/AmazonNeptune/Models/GetExportTaskOutput.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonNeptune/Core/Exceptions/ApiException.cs)&lt;[GetExportTaskError](src/AmazonNeptune/Errors/GetExportTaskError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetExportTaskOutput, GetExportTaskError&gt;&gt; GetExportTaskAsResult(GetExportTaskRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1663,6 +2279,30 @@ catch (ApiException<ListExportTasksError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Exporttasks.ListExportTasksAsResult(new ListExportTasksRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListExportTasksOutput
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionAmazonNeptuneExporttasksApi(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionAmazonNeptuneExporttasksApi
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1681,6 +2321,8 @@ catch (ApiException<ListExportTasksError> ex)
 **OnSuccess**: <code>[ListExportTasksOutput](src/AmazonNeptune/Models/ListExportTasksOutput.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonNeptune/Core/Exceptions/ApiException.cs)&lt;[ListExportTasksError](src/AmazonNeptune/Errors/ListExportTasksError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListExportTasksOutput, ListExportTasksError&gt;&gt; ListExportTasksAsResult(ListExportTasksRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1729,6 +2371,30 @@ catch (ApiException<StartExportTaskError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Exporttasks.StartExportTaskAsResult(new StartExportTaskRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type StartExportTaskOutput
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionAmazonNeptuneExporttasksApi(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionAmazonNeptuneExporttasksApi
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1747,6 +2413,8 @@ catch (ApiException<StartExportTaskError> ex)
 **OnSuccess**: <code>[StartExportTaskOutput](src/AmazonNeptune/Models/StartExportTaskOutput.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonNeptune/Core/Exceptions/ApiException.cs)&lt;[StartExportTaskError](src/AmazonNeptune/Errors/StartExportTaskError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;StartExportTaskOutput, StartExportTaskError&gt;&gt; StartExportTaskAsResult(StartExportTaskRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1802,6 +2470,33 @@ catch (ApiException<CancelOpenCypherQueryError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.OpenCypher.CancelOpenCypherQueryAsResult(new CancelOpenCypherQueryRequest
+{
+    QueryId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CancelOpenCypherQueryOutput
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1820,6 +2515,8 @@ catch (ApiException<CancelOpenCypherQueryError> ex)
 **OnSuccess**: <code>[CancelOpenCypherQueryOutput](src/AmazonNeptune/Models/CancelOpenCypherQueryOutput.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonNeptune/Core/Exceptions/ApiException.cs)&lt;[CancelOpenCypherQueryError](src/AmazonNeptune/Errors/CancelOpenCypherQueryError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CancelOpenCypherQueryOutput, CancelOpenCypherQueryError&gt;&gt; CancelOpenCypherQueryAsResult(CancelOpenCypherQueryRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1868,6 +2565,30 @@ catch (ApiException<ExecuteOpenCypherExplainQueryError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.OpenCypher.ExecuteOpenCypherExplainQueryAsResult(new ExecuteOpenCypherExplainQueryRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ExecuteOpenCypherExplainQueryOutput
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1886,6 +2607,8 @@ catch (ApiException<ExecuteOpenCypherExplainQueryError> ex)
 **OnSuccess**: <code>[ExecuteOpenCypherExplainQueryOutput](src/AmazonNeptune/Models/ExecuteOpenCypherExplainQueryOutput.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonNeptune/Core/Exceptions/ApiException.cs)&lt;[ExecuteOpenCypherExplainQueryError](src/AmazonNeptune/Errors/ExecuteOpenCypherExplainQueryError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ExecuteOpenCypherExplainQueryOutput, ExecuteOpenCypherExplainQueryError&gt;&gt; ExecuteOpenCypherExplainQueryAsResult(ExecuteOpenCypherExplainQueryRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1934,6 +2657,30 @@ catch (ApiException<ExecuteOpenCypherQueryError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.OpenCypher.ExecuteOpenCypherQueryAsResult(new ExecuteOpenCypherQueryRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ExecuteOpenCypherQueryOutput
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1952,6 +2699,8 @@ catch (ApiException<ExecuteOpenCypherQueryError> ex)
 **OnSuccess**: <code>[ExecuteOpenCypherQueryOutput](src/AmazonNeptune/Models/ExecuteOpenCypherQueryOutput.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonNeptune/Core/Exceptions/ApiException.cs)&lt;[ExecuteOpenCypherQueryError](src/AmazonNeptune/Errors/ExecuteOpenCypherQueryError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ExecuteOpenCypherQueryOutput, ExecuteOpenCypherQueryError&gt;&gt; ExecuteOpenCypherQueryAsResult(ExecuteOpenCypherQueryRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2003,6 +2752,33 @@ catch (ApiException<GetOpenCypherQueryStatusError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.OpenCypher.GetOpenCypherQueryStatusAsResult(new GetOpenCypherQueryStatusRequest
+{
+    QueryId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetOpenCypherQueryStatusOutput
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2021,6 +2797,8 @@ catch (ApiException<GetOpenCypherQueryStatusError> ex)
 **OnSuccess**: <code>[GetOpenCypherQueryStatusOutput](src/AmazonNeptune/Models/GetOpenCypherQueryStatusOutput.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonNeptune/Core/Exceptions/ApiException.cs)&lt;[GetOpenCypherQueryStatusError](src/AmazonNeptune/Errors/GetOpenCypherQueryStatusError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetOpenCypherQueryStatusOutput, GetOpenCypherQueryStatusError&gt;&gt; GetOpenCypherQueryStatusAsResult(GetOpenCypherQueryStatusRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2069,6 +2847,30 @@ catch (ApiException<ListOpenCypherQueriesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.OpenCypher.ListOpenCypherQueriesAsResult(new ListOpenCypherQueriesRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListOpenCypherQueriesOutput
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2087,6 +2889,8 @@ catch (ApiException<ListOpenCypherQueriesError> ex)
 **OnSuccess**: <code>[ListOpenCypherQueriesOutput](src/AmazonNeptune/Models/ListOpenCypherQueriesOutput.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonNeptune/Core/Exceptions/ApiException.cs)&lt;[ListOpenCypherQueriesError](src/AmazonNeptune/Errors/ListOpenCypherQueriesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListOpenCypherQueriesOutput, ListOpenCypherQueriesError&gt;&gt; ListOpenCypherQueriesAsResult(ListOpenCypherQueriesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2145,6 +2949,34 @@ catch (ApiException<AddSourceIdentifierToSubscriptionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.AddSourceIdentifierToSubscriptionAsResult(
+    new AddSourceIdentifierToSubscriptionRequest
+    {
+        Body = new ActionAddSourceIdentifierToSubscriptionRequest
+        {
+            SubscriptionName = "some example string",
+            SourceIdentifier = "some example string",
+        },
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2163,6 +2995,8 @@ catch (ApiException<AddSourceIdentifierToSubscriptionError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonNeptune/Core/Exceptions/ApiException.cs)&lt;[AddSourceIdentifierToSubscriptionError](src/AmazonNeptune/Errors/AddSourceIdentifierToSubscriptionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, AddSourceIdentifierToSubscriptionError&gt;&gt; AddSourceIdentifierToSubscriptionAsResult(AddSourceIdentifierToSubscriptionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2214,6 +3048,33 @@ catch (ApiException<CancelIndexRebuildError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.CancelIndexRebuildAsResult(new CancelIndexRebuildRequest
+{
+    RebuildId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CancelIndexRebuildOutput
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetConstraintViolationException(out var payload))
+    {
+        // TODO: Handle 'payload' of type ConstraintViolationException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2232,6 +3093,8 @@ catch (ApiException<CancelIndexRebuildError> ex)
 **OnSuccess**: <code>[CancelIndexRebuildOutput](src/AmazonNeptune/Models/CancelIndexRebuildOutput.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonNeptune/Core/Exceptions/ApiException.cs)&lt;[CancelIndexRebuildError](src/AmazonNeptune/Errors/CancelIndexRebuildError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CancelIndexRebuildOutput, CancelIndexRebuildError&gt;&gt; CancelIndexRebuildAsResult(CancelIndexRebuildRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2287,6 +3150,34 @@ catch (ApiException<CopyDbClusterParameterGroupError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.CopyDbClusterParameterGroupAsResult(new CopyDbClusterParameterGroupRequest
+{
+    Body = new ActionCopyDbClusterParameterGroupRequest
+    {
+        SourceDbClusterParameterGroupIdentifier = "some example string",
+        TargetDbClusterParameterGroupIdentifier = "some example string",
+        TargetDbClusterParameterGroupDescription = "some example string",
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2305,6 +3196,8 @@ catch (ApiException<CopyDbClusterParameterGroupError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonNeptune/Core/Exceptions/ApiException.cs)&lt;[CopyDbClusterParameterGroupError](src/AmazonNeptune/Errors/CopyDbClusterParameterGroupError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, CopyDbClusterParameterGroupError&gt;&gt; CopyDbClusterParameterGroupAsResult(CopyDbClusterParameterGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2359,6 +3252,33 @@ catch (ApiException<CopyDbClusterSnapshotError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.CopyDbClusterSnapshotAsResult(new CopyDbClusterSnapshotRequest
+{
+    Body = new ActionCopyDbClusterSnapshotRequest
+    {
+        SourceDbClusterSnapshotIdentifier = "some example string",
+        TargetDbClusterSnapshotIdentifier = "some example string",
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2377,6 +3297,8 @@ catch (ApiException<CopyDbClusterSnapshotError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonNeptune/Core/Exceptions/ApiException.cs)&lt;[CopyDbClusterSnapshotError](src/AmazonNeptune/Errors/CopyDbClusterSnapshotError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, CopyDbClusterSnapshotError&gt;&gt; CopyDbClusterSnapshotAsResult(CopyDbClusterSnapshotRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2432,6 +3354,34 @@ catch (ApiException<CopyDbParameterGroupError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.CopyDbParameterGroupAsResult(new CopyDbParameterGroupRequest
+{
+    Body = new ActionCopyDbParameterGroupRequest
+    {
+        SourceDbParameterGroupIdentifier = "some example string",
+        TargetDbParameterGroupIdentifier = "some example string",
+        TargetDbParameterGroupDescription = "some example string",
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2450,6 +3400,8 @@ catch (ApiException<CopyDbParameterGroupError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonNeptune/Core/Exceptions/ApiException.cs)&lt;[CopyDbParameterGroupError](src/AmazonNeptune/Errors/CopyDbParameterGroupError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, CopyDbParameterGroupError&gt;&gt; CopyDbParameterGroupAsResult(CopyDbParameterGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2500,6 +3452,29 @@ catch (ApiException<DeleteDbSubnetGroupError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.DeleteDbSubnetGroupAsResult(new DeleteDbSubnetGroupRequest
+{
+    Body = new ActionDeleteDbSubnetGroupRequest { DbSubnetGroupName = "some example string" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2518,6 +3493,8 @@ catch (ApiException<DeleteDbSubnetGroupError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonNeptune/Core/Exceptions/ApiException.cs)&lt;[DeleteDbSubnetGroupError](src/AmazonNeptune/Errors/DeleteDbSubnetGroupError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DeleteDbSubnetGroupError&gt;&gt; DeleteDbSubnetGroupAsResult(DeleteDbSubnetGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2566,6 +3543,30 @@ catch (ApiException<DeletePropertygraphStatisticsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.DeletePropertygraphStatisticsAsResult();
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DeletePropertygraphStatisticsOutput
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Response
 
 <dl>
@@ -2574,6 +3575,8 @@ catch (ApiException<DeletePropertygraphStatisticsError> ex)
 **OnSuccess**: <code>[DeletePropertygraphStatisticsOutput](src/AmazonNeptune/Models/DeletePropertygraphStatisticsOutput.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonNeptune/Core/Exceptions/ApiException.cs)&lt;[DeletePropertygraphStatisticsError](src/AmazonNeptune/Errors/DeletePropertygraphStatisticsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DeletePropertygraphStatisticsOutput, DeletePropertygraphStatisticsError&gt;&gt; DeletePropertygraphStatisticsAsResult(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2624,6 +3627,29 @@ catch (ApiException<DescribeDbClusterParametersError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.DescribeDbClusterParametersAsResult(new DescribeDbClusterParametersRequest
+{
+    Body = new ActionDescribeDbClusterParametersRequest { DbClusterParameterGroupName = "some example string" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2642,6 +3668,8 @@ catch (ApiException<DescribeDbClusterParametersError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonNeptune/Core/Exceptions/ApiException.cs)&lt;[DescribeDbClusterParametersError](src/AmazonNeptune/Errors/DescribeDbClusterParametersError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DescribeDbClusterParametersError&gt;&gt; DescribeDbClusterParametersAsResult(DescribeDbClusterParametersRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2695,6 +3723,33 @@ catch (ApiException<DescribeDbClusterSnapshotAttributesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.DescribeDbClusterSnapshotAttributesAsResult(
+    new DescribeDbClusterSnapshotAttributesRequest
+    {
+        Body = new ActionDescribeDbClusterSnapshotAttributesRequest
+        {
+            DbClusterSnapshotIdentifier = "some example string",
+        },
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2713,6 +3768,8 @@ catch (ApiException<DescribeDbClusterSnapshotAttributesError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonNeptune/Core/Exceptions/ApiException.cs)&lt;[DescribeDbClusterSnapshotAttributesError](src/AmazonNeptune/Errors/DescribeDbClusterSnapshotAttributesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DescribeDbClusterSnapshotAttributesError&gt;&gt; DescribeDbClusterSnapshotAttributesAsResult(DescribeDbClusterSnapshotAttributesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2763,6 +3820,29 @@ catch (ApiException<DescribeDbParametersError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.DescribeDbParametersAsResult(new DescribeDbParametersRequest
+{
+    Body = new ActionDescribeDbParametersRequest { DbParameterGroupName = "some example string" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2781,6 +3861,8 @@ catch (ApiException<DescribeDbParametersError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonNeptune/Core/Exceptions/ApiException.cs)&lt;[DescribeDbParametersError](src/AmazonNeptune/Errors/DescribeDbParametersError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DescribeDbParametersError&gt;&gt; DescribeDbParametersAsResult(DescribeDbParametersRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2831,6 +3913,30 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.DescribeEngineDefaultClusterParametersAsResult(
+    new DescribeEngineDefaultClusterParametersRequest
+    {
+        Body = new ActionDescribeEngineDefaultClusterParametersRequest
+        {
+            DbParameterGroupFamily = "some example string",
+        },
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2849,6 +3955,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonNeptune/Core/Exceptions/ApiException.cs)&lt;[RawError](src/AmazonNeptune/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, RawError&gt;&gt; DescribeEngineDefaultClusterParametersAsResult(DescribeEngineDefaultClusterParametersRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2896,6 +4004,26 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.DescribeEngineDefaultParametersAsResult(new DescribeEngineDefaultParametersRequest
+{
+    Body = new ActionDescribeEngineDefaultParametersRequest { DbParameterGroupFamily = "some example string" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2914,6 +4042,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonNeptune/Core/Exceptions/ApiException.cs)&lt;[RawError](src/AmazonNeptune/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, RawError&gt;&gt; DescribeEngineDefaultParametersAsResult(DescribeEngineDefaultParametersRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2961,6 +4091,26 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.DescribeEventCategoriesAsResult(new DescribeEventCategoriesRequest
+{
+    Body = new ActionDescribeEventCategoriesRequest(),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2979,6 +4129,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonNeptune/Core/Exceptions/ApiException.cs)&lt;[RawError](src/AmazonNeptune/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, RawError&gt;&gt; DescribeEventCategoriesAsResult(DescribeEventCategoriesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3026,6 +4178,27 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.DescribeOrderableDbInstanceOptionsAsResult(
+    new DescribeOrderableDbInstanceOptionsRequest
+    {
+        Body = new ActionDescribeOrderableDbInstanceOptionsRequest { Engine = "some example string" },
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3044,6 +4217,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonNeptune/Core/Exceptions/ApiException.cs)&lt;[RawError](src/AmazonNeptune/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, RawError&gt;&gt; DescribeOrderableDbInstanceOptionsAsResult(DescribeOrderableDbInstanceOptionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3094,6 +4269,30 @@ catch (ApiException<DescribeValidDbInstanceModificationsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.DescribeValidDbInstanceModificationsAsResult(
+    new DescribeValidDbInstanceModificationsRequest
+    {
+        Body = new ActionDescribeValidDbInstanceModificationsRequest { DbInstanceIdentifier = "some example string" },
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3112,6 +4311,8 @@ catch (ApiException<DescribeValidDbInstanceModificationsError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonNeptune/Core/Exceptions/ApiException.cs)&lt;[DescribeValidDbInstanceModificationsError](src/AmazonNeptune/Errors/DescribeValidDbInstanceModificationsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DescribeValidDbInstanceModificationsError&gt;&gt; DescribeValidDbInstanceModificationsAsResult(DescribeValidDbInstanceModificationsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3160,6 +4361,30 @@ catch (ApiException<ExecuteFastResetError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.ExecuteFastResetAsResult(new ExecuteFastResetRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ExecuteFastResetOutput
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetConstraintViolationException(out var payload))
+    {
+        // TODO: Handle 'payload' of type ConstraintViolationException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3178,6 +4403,8 @@ catch (ApiException<ExecuteFastResetError> ex)
 **OnSuccess**: <code>[ExecuteFastResetOutput](src/AmazonNeptune/Models/ExecuteFastResetOutput.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonNeptune/Core/Exceptions/ApiException.cs)&lt;[ExecuteFastResetError](src/AmazonNeptune/Errors/ExecuteFastResetError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ExecuteFastResetOutput, ExecuteFastResetError&gt;&gt; ExecuteFastResetAsResult(ExecuteFastResetRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3228,6 +4455,29 @@ catch (ApiException<FailoverDbClusterError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.FailoverDbClusterAsResult(new FailoverDbClusterRequest
+{
+    Body = new ActionFailoverDbClusterRequest(),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3246,6 +4496,8 @@ catch (ApiException<FailoverDbClusterError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonNeptune/Core/Exceptions/ApiException.cs)&lt;[FailoverDbClusterError](src/AmazonNeptune/Errors/FailoverDbClusterError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, FailoverDbClusterError&gt;&gt; FailoverDbClusterAsResult(FailoverDbClusterRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3300,6 +4552,33 @@ catch (ApiException<FailoverGlobalClusterError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.FailoverGlobalClusterAsResult(new FailoverGlobalClusterRequest
+{
+    Body = new ActionFailoverGlobalClusterRequest
+    {
+        GlobalClusterIdentifier = "some example string",
+        TargetDbClusterIdentifier = "some example string",
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3318,6 +4597,8 @@ catch (ApiException<FailoverGlobalClusterError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonNeptune/Core/Exceptions/ApiException.cs)&lt;[FailoverGlobalClusterError](src/AmazonNeptune/Errors/FailoverGlobalClusterError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, FailoverGlobalClusterError&gt;&gt; FailoverGlobalClusterAsResult(FailoverGlobalClusterRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3369,6 +4650,33 @@ catch (ApiException<GetGraphSummaryError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.GetGraphSummaryAsResult(new GetGraphSummaryRequest
+{
+    GraphIdentifier = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetGraphSummaryOutput
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionAmazonNeptuneExporttasksApi(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionAmazonNeptuneExporttasksApi
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3387,6 +4695,8 @@ catch (ApiException<GetGraphSummaryError> ex)
 **OnSuccess**: <code>[GetGraphSummaryOutput](src/AmazonNeptune/Models/GetGraphSummaryOutput.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonNeptune/Core/Exceptions/ApiException.cs)&lt;[GetGraphSummaryError](src/AmazonNeptune/Errors/GetGraphSummaryError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetGraphSummaryOutput, GetGraphSummaryError&gt;&gt; GetGraphSummaryAsResult(GetGraphSummaryRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3435,6 +4745,30 @@ catch (ApiException<GetPropertygraphSummaryError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.GetPropertygraphSummaryAsResult(new GetPropertygraphSummaryRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetPropertygraphSummaryOutput
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3453,6 +4787,8 @@ catch (ApiException<GetPropertygraphSummaryError> ex)
 **OnSuccess**: <code>[GetPropertygraphSummaryOutput](src/AmazonNeptune/Models/GetPropertygraphSummaryOutput.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonNeptune/Core/Exceptions/ApiException.cs)&lt;[GetPropertygraphSummaryError](src/AmazonNeptune/Errors/GetPropertygraphSummaryError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetPropertygraphSummaryOutput, GetPropertygraphSummaryError&gt;&gt; GetPropertygraphSummaryAsResult(GetPropertygraphSummaryRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3501,6 +4837,30 @@ catch (ApiException<GetRdfGraphSummaryError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.GetRdfGraphSummaryAsResult(new GetRdfGraphSummaryRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetRdfGraphSummaryOutput
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3519,6 +4879,8 @@ catch (ApiException<GetRdfGraphSummaryError> ex)
 **OnSuccess**: <code>[GetRdfGraphSummaryOutput](src/AmazonNeptune/Models/GetRdfGraphSummaryOutput.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonNeptune/Core/Exceptions/ApiException.cs)&lt;[GetRdfGraphSummaryError](src/AmazonNeptune/Errors/GetRdfGraphSummaryError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetRdfGraphSummaryOutput, GetRdfGraphSummaryError&gt;&gt; GetRdfGraphSummaryAsResult(GetRdfGraphSummaryRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3573,6 +4935,34 @@ catch (ApiException<ModifyDbClusterSnapshotAttributeError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.ModifyDbClusterSnapshotAttributeAsResult(
+    new ModifyDbClusterSnapshotAttributeRequest
+    {
+        Body = new ActionModifyDbClusterSnapshotAttributeRequest
+        {
+            DbClusterSnapshotIdentifier = "some example string",
+            AttributeName = "some example string",
+        },
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3591,6 +4981,8 @@ catch (ApiException<ModifyDbClusterSnapshotAttributeError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonNeptune/Core/Exceptions/ApiException.cs)&lt;[ModifyDbClusterSnapshotAttributeError](src/AmazonNeptune/Errors/ModifyDbClusterSnapshotAttributeError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ModifyDbClusterSnapshotAttributeError&gt;&gt; ModifyDbClusterSnapshotAttributeAsResult(ModifyDbClusterSnapshotAttributeRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3645,6 +5037,33 @@ catch (ApiException<ModifyDbSubnetGroupError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.ModifyDbSubnetGroupAsResult(new ModifyDbSubnetGroupRequest
+{
+    Body = new ActionModifyDbSubnetGroupRequest
+    {
+        DbSubnetGroupName = "some example string",
+        SubnetIds = ["some example string"],
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3663,6 +5082,8 @@ catch (ApiException<ModifyDbSubnetGroupError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonNeptune/Core/Exceptions/ApiException.cs)&lt;[ModifyDbSubnetGroupError](src/AmazonNeptune/Errors/ModifyDbSubnetGroupError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ModifyDbSubnetGroupError&gt;&gt; ModifyDbSubnetGroupAsResult(ModifyDbSubnetGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3713,6 +5134,29 @@ catch (ApiException<PromoteReadReplicaDbClusterError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.PromoteReadReplicaDbClusterAsResult(new PromoteReadReplicaDbClusterRequest
+{
+    Body = new ActionPromoteReadReplicaDbClusterRequest { DbClusterIdentifier = "some example string" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3731,6 +5175,8 @@ catch (ApiException<PromoteReadReplicaDbClusterError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonNeptune/Core/Exceptions/ApiException.cs)&lt;[PromoteReadReplicaDbClusterError](src/AmazonNeptune/Errors/PromoteReadReplicaDbClusterError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, PromoteReadReplicaDbClusterError&gt;&gt; PromoteReadReplicaDbClusterAsResult(PromoteReadReplicaDbClusterRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3781,6 +5227,29 @@ catch (ApiException<RebootDbInstanceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.RebootDbInstanceAsResult(new RebootDbInstanceRequest
+{
+    Body = new ActionRebootDbInstanceRequest { DbInstanceIdentifier = "some example string" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3799,6 +5268,8 @@ catch (ApiException<RebootDbInstanceError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonNeptune/Core/Exceptions/ApiException.cs)&lt;[RebootDbInstanceError](src/AmazonNeptune/Errors/RebootDbInstanceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, RebootDbInstanceError&gt;&gt; RebootDbInstanceAsResult(RebootDbInstanceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3853,6 +5324,33 @@ catch (ApiException<RemoveFromGlobalClusterError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.RemoveFromGlobalClusterAsResult(new RemoveFromGlobalClusterRequest
+{
+    Body = new ActionRemoveFromGlobalClusterRequest
+    {
+        GlobalClusterIdentifier = "some example string",
+        DbClusterIdentifier = "some example string",
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3871,6 +5369,8 @@ catch (ApiException<RemoveFromGlobalClusterError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonNeptune/Core/Exceptions/ApiException.cs)&lt;[RemoveFromGlobalClusterError](src/AmazonNeptune/Errors/RemoveFromGlobalClusterError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, RemoveFromGlobalClusterError&gt;&gt; RemoveFromGlobalClusterAsResult(RemoveFromGlobalClusterRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3925,6 +5425,34 @@ catch (ApiException<RemoveSourceIdentifierFromSubscriptionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.RemoveSourceIdentifierFromSubscriptionAsResult(
+    new RemoveSourceIdentifierFromSubscriptionRequest
+    {
+        Body = new ActionRemoveSourceIdentifierFromSubscriptionRequest
+        {
+            SubscriptionName = "some example string",
+            SourceIdentifier = "some example string",
+        },
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3943,6 +5471,8 @@ catch (ApiException<RemoveSourceIdentifierFromSubscriptionError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonNeptune/Core/Exceptions/ApiException.cs)&lt;[RemoveSourceIdentifierFromSubscriptionError](src/AmazonNeptune/Errors/RemoveSourceIdentifierFromSubscriptionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, RemoveSourceIdentifierFromSubscriptionError&gt;&gt; RemoveSourceIdentifierFromSubscriptionAsResult(RemoveSourceIdentifierFromSubscriptionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3997,6 +5527,33 @@ catch (ApiException<RemoveTagsFromResourceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.RemoveTagsFromResourceAsResult(new RemoveTagsFromResourceRequest
+{
+    Body = new ActionRemoveTagsFromResourceRequest
+    {
+        ResourceName = "some example string",
+        TagKeys = ["some example string"],
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4015,6 +5572,8 @@ catch (ApiException<RemoveTagsFromResourceError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonNeptune/Core/Exceptions/ApiException.cs)&lt;[RemoveTagsFromResourceError](src/AmazonNeptune/Errors/RemoveTagsFromResourceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, RemoveTagsFromResourceError&gt;&gt; RemoveTagsFromResourceAsResult(RemoveTagsFromResourceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4066,6 +5625,33 @@ catch (ApiException<StartGraphError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.StartGraphAsResult(new StartGraphRequest
+{
+    GraphIdentifier = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type StartGraphOutput
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionAmazonNeptuneExporttasksApi(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionAmazonNeptuneExporttasksApi
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4084,6 +5670,8 @@ catch (ApiException<StartGraphError> ex)
 **OnSuccess**: <code>[StartGraphOutput](src/AmazonNeptune/Models/StartGraphOutput.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonNeptune/Core/Exceptions/ApiException.cs)&lt;[StartGraphError](src/AmazonNeptune/Errors/StartGraphError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;StartGraphOutput, StartGraphError&gt;&gt; StartGraphAsResult(StartGraphRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4132,6 +5720,33 @@ catch (ApiException<StopGraphError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.StopGraphAsResult(new StopGraphRequest
+{
+    GraphIdentifier = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type StopGraphOutput
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionAmazonNeptuneExporttasksApi(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionAmazonNeptuneExporttasksApi
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4150,6 +5765,8 @@ catch (ApiException<StopGraphError> ex)
 **OnSuccess**: <code>[StopGraphOutput](src/AmazonNeptune/Models/StopGraphOutput.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonNeptune/Core/Exceptions/ApiException.cs)&lt;[StopGraphError](src/AmazonNeptune/Errors/StopGraphError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;StopGraphOutput, StopGraphError&gt;&gt; StopGraphAsResult(StopGraphRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4204,6 +5821,33 @@ catch (ApiException<SwitchoverGlobalClusterError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.SwitchoverGlobalClusterAsResult(new SwitchoverGlobalClusterRequest
+{
+    Body = new ActionSwitchoverGlobalClusterRequest
+    {
+        GlobalClusterIdentifier = "some example string",
+        TargetDbClusterIdentifier = "some example string",
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4222,6 +5866,8 @@ catch (ApiException<SwitchoverGlobalClusterError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonNeptune/Core/Exceptions/ApiException.cs)&lt;[SwitchoverGlobalClusterError](src/AmazonNeptune/Errors/SwitchoverGlobalClusterError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, SwitchoverGlobalClusterError&gt;&gt; SwitchoverGlobalClusterAsResult(SwitchoverGlobalClusterRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4270,6 +5916,33 @@ catch (ApiException<TagResourceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.TagResourceAsResult(new TagResourceRequest
+{
+    ResourceArn = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionAmazonNeptuneExporttasksApi(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionAmazonNeptuneExporttasksApi
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4288,6 +5961,8 @@ catch (ApiException<TagResourceError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonNeptune/Core/Exceptions/ApiException.cs)&lt;[TagResourceError](src/AmazonNeptune/Errors/TagResourceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, TagResourceError&gt;&gt; TagResourceAsResult(TagResourceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4340,6 +6015,34 @@ catch (ApiException<UntagResourceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.UntagResourceAsResult(new UntagResourceRequest
+{
+    ResourceArn = "some example string",
+    TagKeys = ["some example string"],
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionAmazonNeptuneExporttasksApi(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionAmazonNeptuneExporttasksApi
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4358,6 +6061,8 @@ catch (ApiException<UntagResourceError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonNeptune/Core/Exceptions/ApiException.cs)&lt;[UntagResourceError](src/AmazonNeptune/Errors/UntagResourceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, UntagResourceError&gt;&gt; UntagResourceAsResult(UntagResourceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4413,6 +6118,33 @@ catch (ApiException<GetIndexRebuildStatusError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Storage.GetIndexRebuildStatusAsResult(new GetIndexRebuildStatusRequest
+{
+    RebuildId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetIndexRebuildStatusOutput
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetConstraintViolationException(out var payload))
+    {
+        // TODO: Handle 'payload' of type ConstraintViolationException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4431,6 +6163,8 @@ catch (ApiException<GetIndexRebuildStatusError> ex)
 **OnSuccess**: <code>[GetIndexRebuildStatusOutput](src/AmazonNeptune/Models/GetIndexRebuildStatusOutput.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonNeptune/Core/Exceptions/ApiException.cs)&lt;[GetIndexRebuildStatusError](src/AmazonNeptune/Errors/GetIndexRebuildStatusError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetIndexRebuildStatusOutput, GetIndexRebuildStatusError&gt;&gt; GetIndexRebuildStatusAsResult(GetIndexRebuildStatusRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4479,6 +6213,30 @@ catch (ApiException<GetStorageInfoError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Storage.GetStorageInfoAsResult();
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetStorageOutput
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetConstraintViolationException(out var payload))
+    {
+        // TODO: Handle 'payload' of type ConstraintViolationException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Response
 
 <dl>
@@ -4487,6 +6245,8 @@ catch (ApiException<GetStorageInfoError> ex)
 **OnSuccess**: <code>[GetStorageOutput](src/AmazonNeptune/Models/GetStorageOutput.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonNeptune/Core/Exceptions/ApiException.cs)&lt;[GetStorageInfoError](src/AmazonNeptune/Errors/GetStorageInfoError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetStorageOutput, GetStorageInfoError&gt;&gt; GetStorageInfoAsResult(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4535,6 +6295,30 @@ catch (ApiException<ListIndexRebuildsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Storage.ListIndexRebuildsAsResult();
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListIndexRebuildsOutput
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetConstraintViolationException(out var payload))
+    {
+        // TODO: Handle 'payload' of type ConstraintViolationException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Response
 
 <dl>
@@ -4543,6 +6327,8 @@ catch (ApiException<ListIndexRebuildsError> ex)
 **OnSuccess**: <code>[ListIndexRebuildsOutput](src/AmazonNeptune/Models/ListIndexRebuildsOutput.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonNeptune/Core/Exceptions/ApiException.cs)&lt;[ListIndexRebuildsError](src/AmazonNeptune/Errors/ListIndexRebuildsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListIndexRebuildsOutput, ListIndexRebuildsError&gt;&gt; ListIndexRebuildsAsResult(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4591,6 +6377,30 @@ catch (ApiException<StartIndexRebuildError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Storage.StartIndexRebuildAsResult(new StartIndexRebuildRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type StartIndexRebuildOutput
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetConstraintViolationException(out var payload))
+    {
+        // TODO: Handle 'payload' of type ConstraintViolationException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4609,6 +6419,8 @@ catch (ApiException<StartIndexRebuildError> ex)
 **OnSuccess**: <code>[StartIndexRebuildOutput](src/AmazonNeptune/Models/StartIndexRebuildOutput.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonNeptune/Core/Exceptions/ApiException.cs)&lt;[StartIndexRebuildError](src/AmazonNeptune/Errors/StartIndexRebuildError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;StartIndexRebuildOutput, StartIndexRebuildError&gt;&gt; StartIndexRebuildAsResult(StartIndexRebuildRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>

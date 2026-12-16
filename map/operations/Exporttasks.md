@@ -13,6 +13,7 @@ Accessor: `client.Exporttasks` · Source: `src/AmazonNeptune/Api/Exporttasks.cs`
 - **Signature**: `CancelExportTask(CancelExportTaskRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `TaskIdentifier`
 - **Returns**: `CancelExportTaskOutput`
+- **Result**: `Task<ApiResult<CancelExportTaskOutput, CancelExportTaskError>> CancelExportTaskAsResult(CancelExportTaskRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CancelExportTaskError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionAmazonNeptuneExporttasksApi([NotNullWhen(true)] out ValidationExceptionAmazonNeptuneExporttasksApi? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetConflictException([NotNullWhen(true)] out ConflictException? value)` [409] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -34,6 +35,7 @@ Accessor: `client.Exporttasks` · Source: `src/AmazonNeptune/Api/Exporttasks.cs`
 - **Signature**: `GetExportTask(GetExportTaskRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `TaskIdentifier`
 - **Returns**: `GetExportTaskOutput`
+- **Result**: `Task<ApiResult<GetExportTaskOutput, GetExportTaskError>> GetExportTaskAsResult(GetExportTaskRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetExportTaskError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionAmazonNeptuneExporttasksApi([NotNullWhen(true)] out ValidationExceptionAmazonNeptuneExporttasksApi? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -54,6 +56,7 @@ Accessor: `client.Exporttasks` · Source: `src/AmazonNeptune/Api/Exporttasks.cs`
 - **Signature**: `ListExportTasks(ListExportTasksRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `graphIdentifier` ← `GraphIdentifier`, `nextToken` ← `NextToken`, `maxResults` ← `MaxResults`
 - **Returns**: `ListExportTasksOutput`
+- **Result**: `Task<ApiResult<ListExportTasksOutput, ListExportTasksError>> ListExportTasksAsResult(ListExportTasksRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListExportTasksError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionAmazonNeptuneExporttasksApi([NotNullWhen(true)] out ValidationExceptionAmazonNeptuneExporttasksApi? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -73,6 +76,7 @@ Accessor: `client.Exporttasks` · Source: `src/AmazonNeptune/Api/Exporttasks.cs`
 - **Auth**: `options.Sigv4`
 - **Signature**: `StartExportTask(StartExportTaskRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `StartExportTaskOutput`
+- **Result**: `Task<ApiResult<StartExportTaskOutput, StartExportTaskError>> StartExportTaskAsResult(StartExportTaskRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<StartExportTaskError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionAmazonNeptuneExporttasksApi([NotNullWhen(true)] out ValidationExceptionAmazonNeptuneExporttasksApi? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetConflictException([NotNullWhen(true)] out ConflictException? value)` [409] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

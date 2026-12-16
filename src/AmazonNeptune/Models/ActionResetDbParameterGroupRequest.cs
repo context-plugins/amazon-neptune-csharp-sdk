@@ -8,11 +8,13 @@ namespace AmazonNeptune.Models;
 
 public record ActionResetDbParameterGroupRequest
 {
+    [JsonInclude]
     [JsonPropertyName("Action")]
-    public string Action { get; } = "ResetDBParameterGroup";
+    public string Action { get; private init; } = "ResetDBParameterGroup";
 
+    [JsonInclude]
     [JsonPropertyName("Version")]
-    public string Version { get; } = "2014-10-31";
+    public string Version { get; private init; } = "2014-10-31";
 
     /// <summary>
     /// The name of the DB parameter group. Constraints: Must match the name of an existing DBParameterGroup.

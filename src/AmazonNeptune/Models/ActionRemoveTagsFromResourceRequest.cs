@@ -8,11 +8,13 @@ namespace AmazonNeptune.Models;
 
 public record ActionRemoveTagsFromResourceRequest
 {
+    [JsonInclude]
     [JsonPropertyName("Action")]
-    public string Action { get; } = "RemoveTagsFromResource";
+    public string Action { get; private init; } = "RemoveTagsFromResource";
 
+    [JsonInclude]
     [JsonPropertyName("Version")]
-    public string Version { get; } = "2014-10-31";
+    public string Version { get; private init; } = "2014-10-31";
 
     /// <summary>
     /// The Amazon Neptune resource that the tags are removed from. This value is an Amazon Resource Name (ARN). For information about creating an ARN, see Constructing an Amazon Resource Name (ARN).

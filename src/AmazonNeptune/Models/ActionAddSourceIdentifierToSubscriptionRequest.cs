@@ -6,11 +6,13 @@ namespace AmazonNeptune.Models;
 
 public record ActionAddSourceIdentifierToSubscriptionRequest
 {
+    [JsonInclude]
     [JsonPropertyName("Action")]
-    public string Action { get; } = "AddSourceIdentifierToSubscription";
+    public string Action { get; private init; } = "AddSourceIdentifierToSubscription";
 
+    [JsonInclude]
     [JsonPropertyName("Version")]
-    public string Version { get; } = "2014-10-31";
+    public string Version { get; private init; } = "2014-10-31";
 
     /// <summary>
     /// The name of the event notification subscription you want to add a source identifier to.

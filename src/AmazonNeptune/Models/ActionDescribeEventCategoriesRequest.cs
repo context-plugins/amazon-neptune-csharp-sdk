@@ -8,11 +8,13 @@ namespace AmazonNeptune.Models;
 
 public record ActionDescribeEventCategoriesRequest
 {
+    [JsonInclude]
     [JsonPropertyName("Action")]
-    public string Action { get; } = "DescribeEventCategories";
+    public string Action { get; private init; } = "DescribeEventCategories";
 
+    [JsonInclude]
     [JsonPropertyName("Version")]
-    public string Version { get; } = "2014-10-31";
+    public string Version { get; private init; } = "2014-10-31";
 
     /// <summary>
     /// The type of source that is generating the events. Valid values: db-instance | db-parameter-group | db-security-group | db-snapshot
